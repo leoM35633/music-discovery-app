@@ -1,5 +1,6 @@
 import './PlayListItem.css';
 import '../ListItem.css';
+import { Link } from 'react-router-dom';
 
 /**
  * Playlist item component
@@ -21,22 +22,9 @@ export default function PlayListItem({ playlist }) {
         </div>
         <div className="playlist-item-tracks">{playlist.tracks.total} tracks</div>
       </div>
-      <a
-        href={playlist.external_urls.spotify}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="playlist-link"
-      >
+      <Link to={playlist.external_urls.spotify} target="_blank" rel="noopener noreferrer" className="playlist-link">
         Open
-      </a>
-      <a
-        href={`./playlist/${playlist.id}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="playlist-link"
-      >
-        View details
-      </a>
+      </Link>
     </li>
   );
 }
